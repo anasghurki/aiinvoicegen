@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import { MotionProvider } from "@/components/MotionPrimitives";
 import CookieConsent from "@/components/CookieConsent";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
+import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -90,6 +91,7 @@ export default function RootLayout({ children }) {
               {children}
               <CookieConsent />
               <AnalyticsScripts />
+              <Analytics />
             </AuthProvider>
           </ThemeProvider>
         </MotionProvider>
