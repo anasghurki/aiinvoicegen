@@ -1,7 +1,24 @@
 import { ALL_CURRENCIES, formatCurrencyAmount, getCurrencyInfo } from "./currencies.js";
 
+export function getApiBase() {
+  if (typeof window === "undefined") {
+    return process.env.BACKEND_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+  }
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL.replace(/\/+$/, "");
+  }
+  if (
+    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") &&
+    window.location.port === "5173"
+  ) {
+    return "http://localhost:4000";
+  }
+  // Same-origin routing via Vercel Services rewrites (/api/*, /uploads/*)
+  return "";
+}
+
 export const API_BASE =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+  process.env.NEXT_PUBLIC_API_URL || "";
 
 export const CURRENCIES = ALL_CURRENCIES;
 export { getCurrencyInfo };
@@ -195,18 +212,19 @@ export function resolveImageUrl(url) {
   const s = String(url).trim();
   if (!s) return null;
   if (s.startsWith("data:") || s.startsWith("blob:")) return s;
+  const base = getApiBase();
   if (/^https?:\/\//i.test(s)) {
     try {
       const parsed = new URL(s);
       if (parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1") {
-        return `${API_BASE.replace(/\/+$/, "")}${parsed.pathname}${parsed.search}${parsed.hash}`;
+        return `${base}${parsed.pathname}${parsed.search}${parsed.hash}`;
       }
       return parsed.href;
     } catch {
       return s;
     }
   }
-  return `${API_BASE.replace(/\/+$/, "")}/${s.replace(/^\/+/, "")}`;
+  return `${base}/${s.replace(/^\/+/, "")}`;
 }
 
 export function getEffectiveStatus(inv) {
@@ -227,7 +245,7 @@ export async function apiFetch(path, { method = "GET", body, token, isFormData =
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
   }
-  const res = await fetch(`${API_BASE}${path}`, {
+  const res = await fetch(`${getApiBase()}${path}`, {
     method,
     headers,
     body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),

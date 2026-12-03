@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 import BusinessProfile from "../models/businessProfileModel.js";
 
-const API_BASE = process.env.API_BASE || "http://localhost:4000";
+const API_BASE = process.env.API_BASE || "";
 
 function sanitizeTaxPercent(val) {
   const num = Number(val);

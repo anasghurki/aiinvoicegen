@@ -9,7 +9,8 @@ import {
   useState,
 } from "react";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+import { getApiBase } from "@/lib/api";
+
 const TOKEN_KEY = "token";
 
 const AuthContext = createContext(null);
@@ -61,7 +62,7 @@ export function AuthProvider({ children }) {
         return;
       }
       try {
-        const res = await fetch(`${API_BASE}/api/auth/me`, {
+        const res = await fetch(`${getApiBase()}/api/auth/me`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await res.json().catch(() => ({}));
@@ -96,7 +97,7 @@ export function AuthProvider({ children }) {
   const register = useCallback(
     async ({ name, email, password }) => {
       try {
-        const res = await fetch(`${API_BASE}/api/auth/register`, {
+        const res = await fetch(`${getApiBase()}/api/auth/register`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ name, email, password }),
@@ -117,7 +118,7 @@ export function AuthProvider({ children }) {
   const login = useCallback(
     async ({ email, password }) => {
       try {
-        const res = await fetch(`${API_BASE}/api/auth/login`, {
+        const res = await fetch(`${getApiBase()}/api/auth/login`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, password }),

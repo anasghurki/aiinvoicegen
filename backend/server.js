@@ -73,6 +73,16 @@ app.use(
   })
 );
 
+// Ensure DB is connected for both local server and Vercel serverless invocations
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    res.status(500).json({ success: false, message: "Database connection error" });
+  }
+});
+
 app.use("/api/auth", authLimiter, authRouter);
 app.use("/api/invoices", invoiceRouter);
 app.use("/api/businessProfile", businessProfileRouter);
@@ -84,7 +94,11 @@ app.get("/", (req, res) => {
   res.json({ status: "ok", service: "InvoiceGen API" });
 });
 
-await connectDB();
-app.listen(port, () => {
-  console.log(`Server Started on http://localhost:${port}`);
-});
+if (!process.env.VERCEL) {
+  await connectDB();
+  app.listen(port, () => {
+    console.log(`Server Started on http://localhost:${port}`);
+  });
+}
+
+export default app;
