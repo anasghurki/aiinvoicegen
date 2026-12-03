@@ -8,6 +8,9 @@ export const metadata = {
   description:
     "Create and download clean PDF invoices in seconds with InvoiceGen. A free AI invoice generator with 10 distinct templates, 160+ world currencies, and automatic tax math.",
   alternates: { canonical: "/" },
+  verification: {
+    google: "DTL33e4_tU4impT_afsCMWBNn9HaqswpmW6TkagbwMg",
+  },
 };
 
 export default function HomePage() {
