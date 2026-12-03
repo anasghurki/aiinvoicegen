@@ -1,0 +1,6 @@
+# InvoiceGen ads.txt
+# Add your authorized digital seller lines below before deploying to production.
+# Example for Google AdSense:
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Example for Adsterra:
+# Paste the exact authorized seller lines provided in your Adsterra publisher dashboard.
